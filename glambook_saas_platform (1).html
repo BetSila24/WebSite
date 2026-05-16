@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rose:#C8697A;--rose-light:#F5E8EB;--rose-dark:#8B3A48;
+  --gold:#B89A6A;--gold-light:#F7F1E8;--gold-dark:#7A6440;
+  --ink:#1A1410;--ink2:#3D2E28;--ink3:#7A6B63;
+  --cream:#FDFAF7;--cream2:#F4EEE8;--cream3:#E8DDD4;
+  --white:#FFFFFF;--success:#4A9B6F;--warn:#D4832A;
+  --shadow:0 2px 20px rgba(26,20,16,0.08);
+  --shadow-lg:0 8px 40px rgba(26,20,16,0.12);
+  --r:12px;--r-sm:8px;--r-lg:20px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+.font-display{font-family:'Cormorant Garamond',serif}
+
+/* NAV */
+.nav{background:var(--white);border-bottom:1px solid var(--cream3);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--rose),var(--gold));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--ink)}
+.nav-tabs{display:flex;gap:4px}
+.tab{padding:7px 16px;border-radius:var(--r-sm);cursor:pointer;font-size:13.5px;font-weight:400;color:var(--ink3);border:none;background:transparent;transition:all .2s}
+.tab.active{background:var(--rose-light);color:var(--rose-dark);font-weight:500}
+.tab:hover:not(.active){background:var(--cream2)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn{padding:8px 18px;border-radius:var(--r-sm);font-size:13.5px;font-weight:500;cursor:pointer;border:none;transition:all .2s}
+.btn-ghost{background:transparent;color:var(--ink3);border:1px solid var(--cream3)}
+.btn-ghost:hover{border-color:var(--rose);color:var(--rose)}
+.btn-primary{background:var(--rose);color:#fff}
+.btn-primary:hover{background:var(--rose-dark)}
+.btn-sm{padding:6px 14px;font-size:12.5px}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--gold-dark)}
+
+/* VIEWS */
+.view{display:none;animation:fadeIn .3s ease}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* LANDING */
+.hero{padding:80px 2rem 60px;text-align:center;max-width:800px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--rose-light);color:var(--rose-dark);padding:6px 16px;border-radius:40px;font-size:12.5px;font-weight:500;margin-bottom:28px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,6vw,72px);font-weight:600;line-height:1.1;color:var(--ink);margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.hero p{font-size:17px;color:var(--ink3);line-height:1.7;margin-bottom:36px;max-width:560px;margin-left:auto;margin-right:auto}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-lg{padding:14px 32px;font-size:15px;border-radius:var(--r)}
+
+/* STATS BAR */
+.stats-bar{background:var(--ink);padding:28px 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--gold)}
+.stat-lbl{font-size:12px;color:rgba(255,255,255,0.55);margin-top:4px;letter-spacing:.5px}
+
+/* FEATURES */
+.features{padding:70px 2rem;max-width:1100px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:50px}
+.section-head h2{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;margin-bottom:12px}
+.section-head p{font-size:15px;color:var(--ink3)}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat-card{background:var(--white);border:1px solid var(--cream3);border-radius:var(--r-lg);padding:28px;transition:all .25s}
+.feat-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);border-color:var(--rose-light)}
+.feat-icon{width:48px;height:48px;border-radius:var(--r-sm);background:var(--rose-light);display:flex;align-items:center;justify-content:center;color:var(--rose);font-size:22px;margin-bottom:16px}
+.feat-card h3{font-size:16px;font-weight:500;margin-bottom:8px}
+.feat-card p{font-size:13.5px;color:var(--ink3);line-height:1.6}
+
+/* PRICING */
+.pricing{padding:70px 2rem;background:var(--cream2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto}
+.price-card{background:var(--white);border:1px solid var(--cream3);border-radius:var(--r-lg);padding:32px;position:relative}
+.price-card.popular{border-color:var(--rose);border-width:2px}
+.popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--rose);color:#fff;font-size:11.5px;font-weight:500;padding:4px 14px;border-radius:20px;white-space:nowrap}
+.price-name{font-size:13px;font-weight:500;color:var(--ink3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.price-val{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:600;color:var(--ink)}
+.price-val sup{font-size:22px;vertical-align:top;margin-top:10px;display:inline-block}
+.price-per{font-size:13px;color:var(--ink3);margin-bottom:24px}
+.price-feat{list-style:none;margin-bottom:28px}
+.price-feat li{font-size:13.5px;color:var(--ink3);padding:6px 0;border-bottom:1px solid var(--cream3);display:flex;align-items:center;gap:8px}
+.price-feat li:last-child{border:none}
+.price-feat i{color:var(--success);font-size:15px}
+
+/* DASHBOARD */
+.dash-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 64px)}
+.sidebar{background:var(--white);border-right:1px solid var(--cream3);padding:20px 0}
+.sidebar-section{padding:0 12px;margin-bottom:6px}
+.sidebar-label{font-size:11px;color:var(--ink3);font-weight:500;letter-spacing:.8px;text-transform:uppercase;padding:8px 12px 4px}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-sm);cursor:pointer;font-size:13.5px;color:var(--ink3);transition:all .15s;text-decoration:none;border:none;background:none;width:100%;text-align:left}
+.sidebar-item.active{background:var(--rose-light);color:var(--rose-dark);font-weight:500}
+.sidebar-item:hover:not(.active){background:var(--cream2)}
+.sidebar-item i{font-size:18px;min-width:18px}
+.sidebar-badge{margin-left:auto;background:var(--rose);color:#fff;font-size:10.5px;padding:1px 7px;border-radius:20px}
+
+.dash-content{padding:28px;overflow-y:auto;max-height:calc(100vh - 64px)}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.dash-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600}
+.dash-subtitle{font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.kpi{background:var(--white);border:1px solid var(--cream3);border-radius:var(--r);padding:18px}
+.kpi-label{font-size:11.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.kpi-val{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:var(--ink);line-height:1}
+.kpi-change{font-size:12px;margin-top:6px;display:flex;align-items:center;gap:4px}
+.up{color:var(--success)}.down{color:#C84A4A}
+
+/* GRID 2-COL */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.grid-3{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}
+.card{background:var(--white);border:1px solid var(--cream3);border-radius:var(--r);padding:20px}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-size:14px;font-weight:500}
+.card-action{font-size:12px;color:var(--rose);cursor:pointer;background:none;border:none}
+
+/* APPOINTMENT LIST */
+.appt-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--cream3)}
+.appt-item:last-child{border:none}
+.appt-time{font-size:12px;font-weight:500;color:var(--ink3);min-width:48px;text-align:center}
+.appt-time span{display:block;font-size:10px;color:var(--ink3);opacity:.7}
+.appt-avatar{width:36px;height:36px;border-radius:50%;background:var(--rose-light);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--rose-dark);flex-shrink:0}
+.appt-info{flex:1}
+.appt-name{font-size:13.5px;font-weight:500}
+.appt-service{font-size:12px;color:var(--ink3)}
+.appt-price{font-size:13px;font-weight:500;color:var(--ink)}
+.status{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.s-confirmed{background:#E8F5EE;color:#2D7A4F}
+.s-pending{background:#FEF3E2;color:#A0621A}
+.s-cancelled{background:#FEE8E8;color:#A32D2D}
+
+/* CHART PLACEHOLDER */
+.chart-area{height:160px;display:flex;align-items:flex-end;gap:6px;padding-top:10px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{width:100%;border-radius:4px 4px 0 0;transition:all .3s;cursor:pointer}
+.bar:hover{opacity:.8}
+.bar-lbl{font-size:10px;color:var(--ink3)}
+
+/* CALENDAR */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day-hdr{font-size:11px;color:var(--ink3);text-align:center;padding:6px 0;font-weight:500}
+.cal-day{aspect-ratio:1;border-radius:var(--r-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;cursor:pointer;transition:all .15s;position:relative;border:1px solid transparent}
+.cal-day:hover{background:var(--cream2)}
+.cal-day.today{background:var(--rose);color:#fff;font-weight:600}
+.cal-day.has-appt::after{content:'';position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.cal-day.today.has-appt::after{background:#fff}
+.cal-day.other{color:var(--cream3)}
+
+/* STAFF */
+.staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.staff-card{border:1px solid var(--cream3);border-radius:var(--r);padding:16px;text-align:center;transition:all .2s;cursor:pointer}
+.staff-card:hover{box-shadow:var(--shadow);border-color:var(--rose-light)}
+.staff-av{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:#fff}
+.staff-name{font-size:13.5px;font-weight:500;margin-bottom:2px}
+.staff-role{font-size:12px;color:var(--ink3);margin-bottom:8px}
+.staff-stars{color:var(--gold);font-size:12px}
+.avail-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.avail-on{background:var(--success)}.avail-off{background:var(--cream3)}
+
+/* NOTIF */
+.notif-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--cream3)}
+.notif-item:last-child{border:none}
+.notif-icon{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.ni-whatsapp{background:#DCF8C6;color:#128C7E}
+.ni-reminder{background:var(--rose-light);color:var(--rose)}
+.ni-payment{background:#E8F5EE;color:var(--success)}
+.notif-txt{font-size:13px;line-height:1.5}
+.notif-time{font-size:11px;color:var(--ink3);margin-top:2px}
+
+/* BOOKING FORM */
+.booking-wrap{max-width:700px;margin:0 auto}
+.step-bar{display:flex;gap:0;margin-bottom:32px;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--cream3)}
+.step{flex:1;text-align:center;padding:12px;font-size:13px;font-weight:500;background:var(--white);color:var(--ink3);border-right:1px solid var(--cream3);transition:all .2s}
+.step:last-child{border-right:none}
+.step.active{background:var(--rose);color:#fff}
+.step.done{background:var(--rose-light);color:var(--rose-dark)}
+
+.service-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.svc-item{border:1.5px solid var(--cream3);border-radius:var(--r);padding:16px;cursor:pointer;transition:all .15s}
+.svc-item:hover,.svc-item.sel{border-color:var(--rose);background:var(--rose-light)}
+.svc-name{font-size:14px;font-weight:500;margin-bottom:4px}
+.svc-detail{font-size:12.5px;color:var(--ink3)}
+.svc-price{font-size:14px;font-weight:600;color:var(--rose);margin-top:6px}
+
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px}
+.time-slot{padding:10px;text-align:center;border:1.5px solid var(--cream3);border-radius:var(--r-sm);font-size:13px;cursor:pointer;transition:all .15s}
+.time-slot:hover:not(.booked){border-color:var(--rose);background:var(--rose-light)}
+.time-slot.sel{border-color:var(--rose);background:var(--rose);color:#fff}
+.time-slot.booked{background:var(--cream2);color:var(--cream3);cursor:not-allowed;text-decoration:line-through}
+
+.form-group{margin-bottom:16px}
+.form-label{font-size:13px;font-weight:500;margin-bottom:6px;display:block;color:var(--ink2)}
+.form-input{width:100%;padding:11px 14px;border:1.5px solid var(--cream3);border-radius:var(--r-sm);font-size:13.5px;font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--white);transition:border .15s;outline:none}
+.form-input:focus{border-color:var(--rose)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ANALYTICS */
+.analytics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11.5px;background:var(--rose-light);color:var(--rose-dark)}
+
+/* MOBILE NOTIF PREVIEW */
+.phone-frame{width:200px;background:var(--ink);border-radius:28px;padding:16px 12px;margin:0 auto}
+.phone-screen{background:#fff;border-radius:16px;overflow:hidden}
+.phone-status{background:var(--ink);color:#fff;font-size:10px;padding:6px 12px;display:flex;justify-content:space-between}
+.wa-bubble{background:#DCF8C6;margin:10px;border-radius:10px 10px 0 10px;padding:10px 12px;font-size:11px;line-height:1.5;color:#111}
+.wa-time{font-size:9px;color:#7A9B7A;text-align:right;margin-top:4px}
+
+/* TOGGLE */
+.toggle-wrap{display:flex;background:var(--cream2);border-radius:var(--r-sm);padding:4px;gap:4px;width:fit-content;margin-bottom:20px}
+.toggle-btn{padding:8px 18px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--ink3);transition:all .15s}
+.toggle-btn.on{background:var(--white);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--cream3);border-radius:3px}
+
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:var(--cream2);border-radius:20px;font-size:12px;color:var(--ink3)}
+
+.location-select{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.loc-btn{padding:7px 16px;border-radius:40px;font-size:12.5px;border:1.5px solid var(--cream3);background:var(--white);color:var(--ink3);cursor:pointer;transition:all .15s}
+.loc-btn.active{border-color:var(--rose);background:var(--rose-light);color:var(--rose-dark)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="logo-mark"><i class="ti ti-scissors"></i></div>
+    <span class="logo-text">GlamBook</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="tab active" onclick="showView('landing')">Ana Sayfa</button>
+    <button class="tab" onclick="showView('dashboard')">Dashboard</button>
+    <button class="tab" onclick="showView('booking')">Randevu Al</button>
+    <button class="tab" onclick="showView('analytics')">Analitik</button>
+    <button class="tab" onclick="showView('notifications')">Bildirimler</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn btn-ghost btn-sm">Giriş Yap</button>
+    <button class="btn btn-primary btn-sm">Ücretsiz Dene</button>
+  </div>
+</nav>
+
+<!-- ══════════════ LANDING ══════════════ -->
+<div id="view-landing" class="view active">
+  <div class="hero">
+    <div class="badge"><i class="ti ti-sparkles" aria-hidden="true"></i> Türkiye'nin #1 Güzellik Platformu</div>
+    <h1>Salonunuzu <em>akıllıca</em> yönetin</h1>
+    <p>Randevu, ödeme, personel ve analitik — hepsi tek bir platformda. Kuaförler, güzellik merkezleri ve tırnak stüdyoları için tasarlandı.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary btn-lg" onclick="showView('dashboard')">Dashboardı Keşfet →</button>
+      <button class="btn btn-ghost btn-lg" onclick="showView('booking')">Demo Randevu Al</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div><div class="stat-val">12.400+</div><div class="stat-lbl">Aktif Salon</div></div>
+    <div><div class="stat-val">3.2M</div><div class="stat-lbl">Aylık Randevu</div></div>
+    <div><div class="stat-val">%98</div><div class="stat-lbl">Müşteri Memnuniyeti</div></div>
+    <div><div class="stat-val">₺840M</div><div class="stat-lbl">İşlenen Ödeme</div></div>
+  </div>
+
+  <div class="features">
+    <div class="section-head">
+      <h2>Her şey tek platformda</h2>
+      <p>Güzellik işletmenizi büyütmek için ihtiyacınız olan tüm araçlar</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-calendar-check" aria-hidden="true"></i></div>
+        <h3>Akıllı Randevu Sistemi</h3>
+        <p>Çift rezervasyonu önleme, otomatik onay ve gerçek zamanlı takvim senkronizasyonu.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
+        <h3>WhatsApp Bildirimleri</h3>
+        <p>Otomatik randevu hatırlatıcıları, onay mesajları ve kampanya bildirimleri.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+        <h3>Gelişmiş Analitik</h3>
+        <p>Gelir takibi, personel performansı, doluluk oranları ve müşteri segmentasyonu.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+        <h3>Çoklu Şube Yönetimi</h3>
+        <p>Birden fazla lokasyonu tek panelden yönetin, şubeler arası raporlama.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-credit-card" aria-hidden="true"></i></div>
+        <h3>Stripe Entegrasyonu</h3>
+        <p>Güvenli ödeme alın, iptal ücretleri uygulayın, gelir raporları oluşturun.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+        <h3>Rol Tabanlı Erişim</h3>
+        <p>Admin, personel ve müşteri için ayrı paneller ve özelleştirilmiş yetkiler.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing">
+    <div class="section-head">
+      <h2>Şeffaf fiyatlandırma</h2>
+      <p>İşletmenizin büyüklüğüne göre plan seçin</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Başlangıç</div>
+        <div class="price-val"><sup>₺</sup>299</div>
+        <div class="price-per">/ ay · tek şube</div>
+        <ul class="price-feat">
+          <li><i class="ti ti-check" aria-hidden="true"></i>500 randevu/ay</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>WhatsApp bildirimi</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Temel analitik</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>5 personel</li>
+        </ul>
+        <button class="btn btn-ghost" style="width:100%">Başla</button>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">En Popüler</div>
+        <div class="price-name">Büyüme</div>
+        <div class="price-val"><sup>₺</sup>699</div>
+        <div class="price-per">/ ay · 3 şubeye kadar</div>
+        <ul class="price-feat">
+          <li><i class="ti ti-check" aria-hidden="true"></i>Sınırsız randevu</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Stripe entegrasyonu</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Gelişmiş analitik</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>20 personel</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>SMS + WhatsApp</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%">14 Gün Ücretsiz Dene</button>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Kurumsal</div>
+        <div class="price-val"><sup>₺</sup>1.499</div>
+        <div class="price-per">/ ay · sınırsız şube</div>
+        <ul class="price-feat">
+          <li><i class="ti ti-check" aria-hidden="true"></i>Sınırsız her şey</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>API erişimi</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Özel raporlama</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Öncelikli destek</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>White-label</li>
+        </ul>
+        <button class="btn btn-gold" style="width:100%">Teklif Al</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DASHBOARD ══════════════ -->
+<div id="view-dashboard" class="view">
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div style="padding:12px 16px 16px;border-bottom:1px solid var(--cream3);margin-bottom:10px">
+        <div style="font-size:13px;font-weight:500;color:var(--ink)">Bella Studio</div>
+        <div style="font-size:11.5px;color:var(--ink3);margin-top:2px">Admin Paneli</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Genel</div>
+        <button class="sidebar-item active" onclick="setDashSection('overview')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Genel Bakış</button>
+        <button class="sidebar-item" onclick="setDashSection('calendar')"><i class="ti ti-calendar" aria-hidden="true"></i>Takvim<span class="sidebar-badge">8</span></button>
+        <button class="sidebar-item" onclick="setDashSection('staff')"><i class="ti ti-users" aria-hidden="true"></i>Personel</button>
+        <button class="sidebar-item" onclick="setDashSection('customers')"><i class="ti ti-heart" aria-hidden="true"></i>Müşteriler</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">İşletme</div>
+        <button class="sidebar-item" onclick="setDashSection('services')"><i class="ti ti-scissors" aria-hidden="true"></i>Hizmetler</button>
+        <button class="sidebar-item" onclick="setDashSection('payments')"><i class="ti ti-credit-card" aria-hidden="true"></i>Ödemeler</button>
+        <button class="sidebar-item" onclick="setDashSection('locations')"><i class="ti ti-map-pin" aria-hidden="true"></i>Şubeler</button>
+      </div>
+      <div class="sidebar-section" style="margin-top:auto">
+        <div class="sidebar-label">Sistem</div>
+        <button class="sidebar-item"><i class="ti ti-settings" aria-hidden="true"></i>Ayarlar</button>
+        <button class="sidebar-item"><i class="ti ti-help" aria-hidden="true"></i>Yardım</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dash-content" id="dash-main">
+      <!-- OVERVIEW SECTION -->
+      <div id="ds-overview">
+        <div class="dash-header">
+          <div>
+            <div class="dash-title">Günaydın, Ayşe ✦</div>
+            <div class="dash-subtitle">16 Mayıs 2026 · Bugün 8 randevu var</div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <div class="location-select">
+              <button class="loc-btn active">Tümü</button>
+              <button class="loc-btn" onclick="this.parentElement.querySelectorAll('.loc-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Nişantaşı</button>
+              <button class="loc-btn" onclick="this.parentElement.querySelectorAll('.loc-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Kadıköy</button>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="showView('booking')"><i class="ti ti-plus" aria-hidden="true"></i> Randevu</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Bugünkü Gelir</div><div class="kpi-val">₺3.840</div><div class="kpi-change up"><i class="ti ti-trending-up" aria-hidden="true"></i>+12% dün</div></div>
+          <div class="kpi"><div class="kpi-label">Randevu</div><div class="kpi-val">8 / 12</div><div class="kpi-change" style="color:var(--ink3)"><i class="ti ti-clock" aria-hidden="true"></i>4 slot açık</div></div>
+          <div class="kpi"><div class="kpi-label">Bu Ay</div><div class="kpi-val">₺68K</div><div class="kpi-change up"><i class="ti ti-trending-up" aria-hidden="true"></i>+23% geçen ay</div></div>
+          <div class="kpi"><div class="kpi-label">Doluluk</div><div class="kpi-val">%78</div><div class="kpi-change up"><i class="ti ti-trending-up" aria-hidden="true"></i>+5 puan</div></div>
+        </div>
+
+        <div class="grid-3">
+          <!-- TODAY'S APPOINTMENTS -->
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Bugünkü Randevular</span>
+              <button class="card-action">Tümünü gör</button>
+            </div>
+            <div class="appt-item">
+              <div class="appt-time">09:00<span>45dk</span></div>
+              <div class="appt-avatar">ZK</div>
+              <div class="appt-info"><div class="appt-name">Zeynep Kaya</div><div class="appt-service">Saç boyama · Selin H.</div></div>
+              <div style="text-align:right"><div class="appt-price">₺580</div><div class="status s-confirmed">Onaylı</div></div>
+            </div>
+            <div class="appt-item">
+              <div class="appt-time">10:30<span>30dk</span></div>
+              <div class="appt-avatar" style="background:#E8F0FE;color:#1a73e8">MA</div>
+              <div class="appt-info"><div class="appt-name">Merve Arslan</div><div class="appt-service">Manikür · Gül D.</div></div>
+              <div style="text-align:right"><div class="appt-price">₺220</div><div class="status s-confirmed">Onaylı</div></div>
+            </div>
+            <div class="appt-item">
+              <div class="appt-time">11:00<span>60dk</span></div>
+              <div class="appt-avatar" style="background:#FEF3E2;color:#A0621A">FY</div>
+              <div class="appt-info"><div class="appt-name">Fatma Yılmaz</div><div class="appt-service">Cilt bakımı · Ayşe T.</div></div>
+              <div style="text-align:right"><div class="appt-price">₺450</div><div class="status s-pending">Bekliyor</div></div>
+            </div>
+            <div class="appt-item">
+              <div class="appt-time">13:00<span>90dk</span></div>
+              <div class="appt-avatar" style="background:#E8F5EE;color:#2D7A4F">NS</div>
+              <div class="appt-info"><div class="appt-name">Neslihan Şahin</div><div class="appt-service">Keratin bakım · Selin H.</div></div>
+              <div style="text-align:right"><div class="appt-price">₺890</div><div class="status s-confirmed">Onaylı</div></div>
+            </div>
+            <div class="appt-item">
+              <div class="appt-time">15:30<span>45dk</span></div>
+              <div class="appt-avatar" style="background:#F3E8FF;color:#6B21A8">BD</div>
+              <div class="appt-info"><div class="appt-name">Büşra Demir</div><div class="appt-service">Kaş tasarımı · Gül D.</div></div>
+              <div style="text-align:right"><div class="appt-price">₺180</div><div class="status s-cancelled">İptal</div></div>
+            </div>
+          </div>
+          <!-- MINI CAL -->
+          <div class="card">
+            <div class="card-head"><span class="card-title">Mayıs 2026</span><button class="card-action"><i class="ti ti-chevron-right"></i></button></div>
+            <div class="cal-grid">
+              <div class="cal-day-hdr">Pt</div><div class="cal-day-hdr">Sa</div><div class="cal-day-hdr">Ça</div>
+              <div class="cal-day-hdr">Pe</div><div class="cal-day-hdr">Cu</div><div class="cal-day-hdr">Ct</div><div class="cal-day-hdr">Pz</div>
+              <div class="cal-day other">28</div><div class="cal-day other">29</div><div class="cal-day other">30</div>
+              <div class="cal-day has-appt">1</div><div class="cal-day has-appt">2</div><div class="cal-day has-appt">3</div><div class="cal-day">4</div>
+              <div class="cal-day has-appt">5</div><div class="cal-day has-appt">6</div><div class="cal-day has-appt">7</div>
+              <div class="cal-day has-appt">8</div><div class="cal-day has-appt">9</div><div class="cal-day">10</div><div class="cal-day">11</div>
+              <div class="cal-day has-appt">12</div><div class="cal-day has-appt">13</div><div class="cal-day has-appt">14</div>
+              <div class="cal-day has-appt">15</div><div class="cal-day today has-appt">16</div><div class="cal-day has-appt">17</div><div class="cal-day">18</div>
+              <div class="cal-day has-appt">19</div><div class="cal-day has-appt">20</div><div class="cal-day has-appt">21</div>
+              <div class="cal-day has-appt">22</div><div class="cal-day has-appt">23</div><div class="cal-day">24</div><div class="cal-day">25</div>
+              <div class="cal-day has-appt">26</div><div class="cal-day has-appt">27</div><div class="cal-day has-appt">28</div>
+              <div class="cal-day has-appt">29</div><div class="cal-day has-appt">30</div><div class="cal-day has-appt">31</div><div class="cal-day other">1</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REVENUE CHART -->
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-head">
+            <span class="card-title">Haftalık Gelir</span>
+            <div class="toggle-wrap">
+              <button class="toggle-btn on">Hafta</button>
+              <button class="toggle-btn" onclick="this.parentElement.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('on'));this.classList.add('on')">Ay</button>
+              <button class="toggle-btn" onclick="this.parentElement.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('on'));this.classList.add('on')">Yıl</button>
+            </div>
+          </div>
+          <div class="chart-area" id="revenue-chart"></div>
+        </div>
+
+        <!-- STAFF QUICK -->
+        <div class="card">
+          <div class="card-head"><span class="card-title">Personel Durumu</span><button class="card-action" onclick="setDashSection('staff')">Yönet</button></div>
+          <div class="staff-grid">
+            <div class="staff-card">
+              <div class="staff-av" style="background:var(--rose)">SH</div>
+              <div class="staff-name">Selin Hacıoğlu</div>
+              <div class="staff-role">Saç Uzmanı</div>
+              <div class="staff-stars">★★★★★ 4.9</div>
+              <div style="margin-top:8px;font-size:12px"><span class="avail-dot avail-on"></span><span style="color:var(--success)">Çevrimiçi</span></div>
+            </div>
+            <div class="staff-card">
+              <div class="staff-av" style="background:var(--gold)">GD</div>
+              <div class="staff-name">Gül Demirbaş</div>
+              <div class="staff-role">Güzellik Uzmanı</div>
+              <div class="staff-stars">★★★★★ 4.8</div>
+              <div style="margin-top:8px;font-size:12px"><span class="avail-dot avail-on"></span><span style="color:var(--success)">Çevrimiçi</span></div>
+            </div>
+            <div class="staff-card">
+              <div class="staff-av" style="background:#7A6B9B">AT</div>
+              <div class="staff-name">Ayşe Toprak</div>
+              <div class="staff-role">Cilt Bakım Uzmanı</div>
+              <div class="staff-stars">★★★★☆ 4.6</div>
+              <div style="margin-top:8px;font-size:12px"><span class="avail-dot avail-off" style="background:#D4832A"></span><span style="color:var(--warn)">Mola</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ══════════════ BOOKING ══════════════ -->
+<div id="view-booking" class="view">
+  <div class="dash-content" style="max-height:none">
+    <div class="booking-wrap">
+      <div class="dash-header" style="flex-direction:column;align-items:flex-start">
+        <div class="dash-title">Randevu Al</div>
+        <div class="dash-subtitle">Bella Studio — Nişantaşı</div>
+      </div>
+      <div class="step-bar">
+        <div class="step active" id="step1-tab">1. Hizmet Seç</div>
+        <div class="step" id="step2-tab">2. Zaman Seç</div>
+        <div class="step" id="step3-tab">3. Bilgiler</div>
+        <div class="step" id="step4-tab">4. Onay</div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="step1">
+        <div style="font-size:14px;font-weight:500;margin-bottom:14px;color:var(--ink2)">Kategori</div>
+        <div class="location-select" style="margin-bottom:18px">
+          <button class="loc-btn active" onclick="filterCat(this,'all')">Tümü</button>
+          <button class="loc-btn" onclick="filterCat(this,'sac')">Saç</button>
+          <button class="loc-btn" onclick="filterCat(this,'cilt')">Cilt</button>
+          <button class="loc-btn" onclick="filterCat(this,'tirnak')">Tırnak</button>
+        </div>
+        <div class="service-list" id="service-list">
+          <div class="svc-item" data-cat="sac" onclick="selectService(this,'Saç Kesimi','350')"><div class="svc-name">Saç Kesimi</div><div class="svc-detail"><i class="ti ti-clock-hour-4" aria-hidden="true"></i> 45 dk · Selin H.</div><div class="svc-price">₺350</div></div>
+          <div class="svc-item" data-cat="sac" onclick="selectService(this,'Saç Boyama','580')"><div class="svc-name">Saç Boyama</div><div class="svc-detail"><i class="ti ti-clock-hour-4" aria-hidden="true"></i> 90 dk · Selin H.</div><div class="svc-price">₺580</div></div>
+          <div class="svc-item" data-cat="sac" onclick="selectService(this,'Keratin Bakım','890')"><div class="svc-name">Keratin Bakım</div><div class="svc-detail"><i class="ti ti-clock-hour-4" aria-hidden="true"></i> 120 dk · Selin H.</div><div class="svc-price">₺890</div></div>
+          <div class="svc-item" data-cat="cilt" onclick="selectService(this,'Cilt Bakımı','450')"><div class="svc-name">Cilt Bakımı</div><div class="svc-detail"><i class="ti ti-clock-hour-4" aria-hidden="true"></i> 60 dk · Ayşe T.</div><div class="svc-price">₺450</div></div>
+          <div class="svc-item" data-cat="cilt" onclick="selectService(this,'Hydra Facial','680')"><div class="svc-name">Hydra Facial</div><div class="svc-detail"><i class="ti ti-clock-hour-4" aria-hidden="true"></i> 75 dk · Ayşe T.</div><div class="svc-price">₺680</div></div>
+          <div class="svc-item" data-cat="tirnak" onclick="selectService(this,'Manikür','220')"><div class="svc-name">Manikür</div><div class="svc-detail"><i class="ti ti-clock-hour-4" aria-hidden="true"></i> 30 dk · Gül D.</div><div class="svc-price">₺220</div></div>
+          <div class="svc-item" data-cat="tirnak" onclick="selectService(this,'Pedikür','280')"><div class="svc-name">Pedikür</div><div class="svc-detail"><i class="ti ti-clock-hour-4" aria-hidden="true"></i> 45 dk · Gül D.</div><div class="svc-price">₺280</div></div>
+          <div class="svc-item" data-cat="tirnak" onclick="selectService(this,'Tırnak Sanatı','380')"><div class="svc-name">Tırnak Sanatı</div><div class="svc-detail"><i class="ti ti-clock-hour-4" aria-hidden="true"></i> 60 dk · Gül D.</div><div class="svc-price">₺380</div></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="nextStep(2)" id="btn-step1" disabled>Devam Et →</button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" style="display:none">
+        <div style="font-size:14px;font-weight:500;margin-bottom:16px;color:var(--ink2)">Tarih ve Saat</div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px">
+          <div onclick="this.parentElement.querySelectorAll('div').forEach(d=>d.style.background='');this.style.background='var(--rose-light)';this.style.borderColor='var(--rose)'" style="border:1.5px solid var(--cream3);border-radius:var(--r-sm);padding:10px;text-align:center;cursor:pointer;transition:all .15s"><div style="font-size:11px;color:var(--ink3)">Pzt</div><div style="font-size:15px;font-weight:500">19</div></div>
+          <div onclick="this.parentElement.querySelectorAll('div').forEach(d=>d.style.background='');this.style.background='var(--rose-light)';this.style.borderColor='var(--rose)'" style="border:1.5px solid var(--cream3);border-radius:var(--r-sm);padding:10px;text-align:center;cursor:pointer;transition:all .15s"><div style="font-size:11px;color:var(--ink3)">Sal</div><div style="font-size:15px;font-weight:500">20</div></div>
+          <div onclick="this.parentElement.querySelectorAll('div').forEach(d=>d.style.background='');this.style.background='var(--rose-light)';this.style.borderColor='var(--rose)'" style="border:1.5px solid var(--cream3);border-radius:var(--r-sm);padding:10px;text-align:center;cursor:pointer;background:var(--rose);transition:all .15s"><div style="font-size:11px;color:rgba(255,255,255,.7)">Çar</div><div style="font-size:15px;font-weight:500;color:#fff">21</div></div>
+          <div onclick="this.parentElement.querySelectorAll('div').forEach(d=>d.style.background='');this.style.background='var(--rose-light)';this.style.borderColor='var(--rose)'" style="border:1.5px solid var(--cream3);border-radius:var(--r-sm);padding:10px;text-align:center;cursor:pointer;transition:all .15s"><div style="font-size:11px;color:var(--ink3)">Per</div><div style="font-size:15px;font-weight:500">22</div></div>
+          <div onclick="this.parentElement.querySelectorAll('div').forEach(d=>d.style.background='');this.style.background='var(--rose-light)';this.style.borderColor='var(--rose)'" style="border:1.5px solid var(--cream3);border-radius:var(--r-sm);padding:10px;text-align:center;cursor:pointer;transition:all .15s"><div style="font-size:11px;color:var(--ink3)">Cum</div><div style="font-size:15px;font-weight:500">23</div></div>
+        </div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:10px;color:var(--ink2)">Uygun saatler</div>
+        <div class="time-grid">
+          <div class="time-slot booked">09:00</div>
+          <div class="time-slot" onclick="selectTime(this)">09:30</div>
+          <div class="time-slot" onclick="selectTime(this)">10:00</div>
+          <div class="time-slot booked">10:30</div>
+          <div class="time-slot" onclick="selectTime(this)">11:00</div>
+          <div class="time-slot" onclick="selectTime(this)">11:30</div>
+          <div class="time-slot booked">12:00</div>
+          <div class="time-slot" onclick="selectTime(this)">13:00</div>
+          <div class="time-slot" onclick="selectTime(this)">13:30</div>
+          <div class="time-slot" onclick="selectTime(this)">14:00</div>
+          <div class="time-slot booked">14:30</div>
+          <div class="time-slot" onclick="selectTime(this)">15:00</div>
+          <div class="time-slot" onclick="selectTime(this)">15:30</div>
+          <div class="time-slot" onclick="selectTime(this)">16:00</div>
+          <div class="time-slot" onclick="selectTime(this)">16:30</div>
+          <div class="time-slot" onclick="selectTime(this)">17:00</div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button class="btn btn-ghost" style="flex:1" onclick="nextStep(1)">← Geri</button>
+          <button class="btn btn-primary" style="flex:2" onclick="nextStep(3)" id="btn-step2" disabled>Devam Et →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="step3" style="display:none">
+        <div style="font-size:14px;font-weight:500;margin-bottom:18px;color:var(--ink2)">İletişim Bilgileri</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Ad</label><input class="form-input" placeholder="Adınız" type="text"></div>
+          <div class="form-group"><label class="form-label">Soyad</label><input class="form-input" placeholder="Soyadınız" type="text"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Telefon</label><input class="form-input" placeholder="+90 555 000 00 00" type="tel"></div>
+        <div class="form-group"><label class="form-label">E-posta</label><input class="form-input" placeholder="email@ornek.com" type="email"></div>
+        <div class="form-group"><label class="form-label">Not (İsteğe bağlı)</label><textarea class="form-input" rows="3" placeholder="Özel isteğiniz varsa belirtebilirsiniz..."></textarea></div>
+        <div style="background:var(--rose-light);border-radius:var(--r-sm);padding:14px;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start">
+          <i class="ti ti-brand-whatsapp" aria-hidden="true" style="color:#128C7E;font-size:20px;margin-top:1px"></i>
+          <div style="font-size:13px;color:var(--ink2)">Randevu hatırlatıcısı WhatsApp üzerinden gönderilecek. <strong>24 saat ve 1 saat</strong> önce bildirim alacaksınız.</div>
+        </div>
+        <div style="display:flex;gap:12px">
+          <button class="btn btn-ghost" style="flex:1" onclick="nextStep(2)">← Geri</button>
+          <button class="btn btn-primary" style="flex:2" onclick="nextStep(4)">Onayla →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div id="step4" style="display:none">
+        <div style="text-align:center;padding:40px 0 30px">
+          <div style="width:72px;height:72px;background:var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:32px;color:#fff"><i class="ti ti-check" aria-hidden="true"></i></div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;margin-bottom:10px">Randevunuz Onaylandı!</div>
+          <div style="color:var(--ink3);font-size:15px">Bella Studio · Nişantaşı</div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:13.5px">
+            <div><div style="color:var(--ink3);margin-bottom:4px">Hizmet</div><div id="conf-service" style="font-weight:500">Saç Boyama</div></div>
+            <div><div style="color:var(--ink3);margin-bottom:4px">Ücret</div><div id="conf-price" style="font-weight:500;color:var(--rose)">₺580</div></div>
+            <div><div style="color:var(--ink3);margin-bottom:4px">Tarih</div><div style="font-weight:500">21 Mayıs 2026, Çarşamba</div></div>
+            <div><div style="color:var(--ink3);margin-bottom:4px">Saat</div><div id="conf-time" style="font-weight:500">13:00</div></div>
+          </div>
+        </div>
+        <div style="background:#DCF8C6;border-radius:var(--r-sm);padding:14px;display:flex;gap:10px;align-items:center;margin-bottom:20px">
+          <i class="ti ti-brand-whatsapp" aria-hidden="true" style="color:#128C7E;font-size:22px"></i>
+          <div style="font-size:13px;color:#1A3A1A">WhatsApp hatırlatıcılarınız ayarlandı. 20 Mayıs ve 21 Mayıs 12:00'de bildirim alacaksınız.</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="showView('dashboard')">Dashboarda Dön</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ANALYTICS ══════════════ -->
+<div id="view-analytics" class="view">
+  <div class="dash-content" style="max-height:none">
+    <div class="dash-header">
+      <div><div class="dash-title">Analitik Raporu</div><div class="dash-subtitle">Tüm şubeler · Mayıs 2026</div></div>
+      <button class="btn btn-primary btn-sm"><i class="ti ti-download" aria-hidden="true"></i> Rapor İndir</button>
+    </div>
+    <div class="analytics-grid">
+      <div class="kpi"><div class="kpi-label">Toplam Gelir</div><div class="kpi-val">₺212K</div><div class="kpi-change up"><i class="ti ti-trending-up"></i> +18%</div></div>
+      <div class="kpi"><div class="kpi-label">Randevu Sayısı</div><div class="kpi-val">486</div><div class="kpi-change up"><i class="ti ti-trending-up"></i> +24%</div></div>
+      <div class="kpi"><div class="kpi-label">Yeni Müşteri</div><div class="kpi-val">73</div><div class="kpi-change up"><i class="ti ti-trending-up"></i> +11%</div></div>
+      <div class="kpi"><div class="kpi-label">İptal Oranı</div><div class="kpi-val">%6.2</div><div class="kpi-change down"><i class="ti ti-trending-down"></i> -1.4%</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Gelir — Mayıs 2026</span></div>
+        <div id="monthly-chart" style="display:flex;align-items:flex-end;gap:5px;height:140px;padding-top:10px"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">En Popüler Hizmetler</span></div>
+        <div id="service-bars"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Şube Karşılaştırması</span></div>
+        <table style="width:100%;font-size:13.5px;border-collapse:collapse">
+          <thead><tr style="border-bottom:1px solid var(--cream3)">
+            <th style="text-align:left;padding:8px 0;font-size:12px;color:var(--ink3);font-weight:500">Şube</th>
+            <th style="text-align:right;padding:8px 0;font-size:12px;color:var(--ink3);font-weight:500">Gelir</th>
+            <th style="text-align:right;padding:8px 0;font-size:12px;color:var(--ink3);font-weight:500">Doluluk</th>
+          </tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--cream3)"><td style="padding:10px 0">Nişantaşı</td><td style="text-align:right;font-weight:500">₺124K</td><td style="text-align:right"><span class="tag">%84</span></td></tr>
+            <tr><td style="padding:10px 0">Kadıköy</td><td style="text-align:right;font-weight:500">₺88K</td><td style="text-align:right"><span class="tag" style="background:var(--gold-light);color:var(--gold-dark)">%72</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">Personel Performansı</span></div>
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <div class="staff-av" style="background:var(--rose);width:36px;height:36px;font-size:13px">SH</div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:500;margin-bottom:3px">Selin Hacıoğlu</div><div style="height:6px;background:var(--cream3);border-radius:3px"><div style="height:100%;width:92%;background:var(--rose);border-radius:3px"></div></div></div>
+            <span style="font-size:13px;font-weight:500">₺76K</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <div class="staff-av" style="background:var(--gold);width:36px;height:36px;font-size:13px">GD</div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:500;margin-bottom:3px">Gül Demirbaş</div><div style="height:6px;background:var(--cream3);border-radius:3px"><div style="height:100%;width:75%;background:var(--gold);border-radius:3px"></div></div></div>
+            <span style="font-size:13px;font-weight:500">₺62K</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="staff-av" style="background:#7A6B9B;width:36px;height:36px;font-size:13px">AT</div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:500;margin-bottom:3px">Ayşe Toprak</div><div style="height:6px;background:var(--cream3);border-radius:3px"><div style="height:100%;width:62%;background:#7A6B9B;border-radius:3px"></div></div></div>
+            <span style="font-size:13px;font-weight:500">₺51K</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ NOTIFICATIONS ══════════════ -->
+<div id="view-notifications" class="view">
+  <div class="dash-content" style="max-height:none">
+    <div class="dash-header">
+      <div><div class="dash-title">Bildirimler & Hatırlatıcılar</div><div class="dash-subtitle">WhatsApp entegrasyonu aktif</div></div>
+      <button class="btn btn-primary btn-sm"><i class="ti ti-plus"></i> Kampanya Gönder</button>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Son Bildirimler</span></div>
+        <div class="notif-item">
+          <div class="notif-icon ni-whatsapp"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
+          <div><div class="notif-txt">Zeynep Kaya'ya randevu hatırlatıcısı gönderildi (09:00 için)</div><div class="notif-time">1 dakika önce</div></div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon ni-reminder"><i class="ti ti-calendar-check" aria-hidden="true"></i></div>
+          <div><div class="notif-txt">Büşra Demir randevusunu iptal etti — slot boşaltıldı</div><div class="notif-time">23 dakika önce</div></div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon ni-payment"><i class="ti ti-credit-card" aria-hidden="true"></i></div>
+          <div><div class="notif-txt">Neslihan Şahin ödemeyi tamamladı — ₺890</div><div class="notif-time">1 saat önce</div></div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon ni-whatsapp"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
+          <div><div class="notif-txt">Merve Arslan randevusunu onayladı</div><div class="notif-time">2 saat önce</div></div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon ni-reminder"><i class="ti ti-star" aria-hidden="true"></i></div>
+          <div><div class="notif-txt">Yeni yorum: Fatma Yılmaz 5 yıldız bıraktı</div><div class="notif-time">3 saat önce</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">WhatsApp Mesaj Önizlemesi</span></div>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-status"><span>09:41</span><span>✦✦✦</span></div>
+            <div style="background:#ECE5DD;padding:8px;min-height:200px">
+              <div style="text-align:center;font-size:10px;color:#8696A0;padding:6px;background:rgba(255,255,255,.4);border-radius:6px;margin-bottom:8px">Bugün</div>
+              <div class="wa-bubble">
+                <div style="font-weight:600;color:var(--rose-dark);margin-bottom:4px">✂️ Bella Studio</div>
+                Merhaba <strong>Zeynep Hanım</strong>, yarınki randevunuzu hatırlatmak istedik!<br><br>
+                📅 17 Mayıs, 09:00<br>
+                💇 Saç Boyama<br>
+                ⏱ 90 dakika<br><br>
+                Değişiklik için yanıtlayın.
+                <div class="wa-time">09:01 ✓✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:16px;font-size:13px;color:var(--ink3);line-height:1.6">
+          Hatırlatıcılar otomatik gönderilir:<br>
+          <span class="chip" style="margin:4px 4px 0 0"><i class="ti ti-clock" aria-hidden="true"></i> 24 saat önce</span>
+          <span class="chip" style="margin:4px 4px 0 0"><i class="ti ti-clock" aria-hidden="true"></i> 1 saat önce</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Navigation
+function showView(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  const tabs={'landing':0,'dashboard':1,'booking':2,'analytics':3,'notifications':4};
+  document.querySelectorAll('.tab')[tabs[v]].classList.add('active');
+  if(v==='dashboard')renderCharts();
+  if(v==='analytics')renderAnalytics();
+}
+
+function setDashSection(s){
+  document.querySelectorAll('.sidebar-item').forEach(b=>b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+// Booking flow
+var selService='', selPrice='', selTime='';
+function selectService(el,name,price){
+  document.querySelectorAll('.svc-item').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  selService=name;selPrice=price;
+  document.getElementById('btn-step1').disabled=false;
+}
+function selectTime(el){
+  document.querySelectorAll('.time-slot:not(.booked)').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  selTime=el.textContent;
+  document.getElementById('btn-step2').disabled=false;
+}
+function filterCat(btn,cat){
+  btn.parentElement.querySelectorAll('.loc-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.svc-item').forEach(el=>{
+    el.style.display=(cat==='all'||el.dataset.cat===cat)?'block':'none';
+  });
+}
+function nextStep(n){
+  for(var i=1;i<=4;i++){
+    document.getElementById('step'+i).style.display=i===n?'block':'none';
+    var t=document.getElementById('step'+i+'-tab');
+    if(t){t.classList.remove('active','done');if(i<n)t.classList.add('done');if(i===n)t.classList.add('active');}
+  }
+  if(n===4){
+    document.getElementById('conf-service').textContent=selService||'Saç Boyama';
+    document.getElementById('conf-price').textContent='₺'+(selPrice||'580');
+    document.getElementById('conf-time').textContent=selTime||'13:00';
+  }
+}
+
+// Revenue chart
+function renderCharts(){
+  var el=document.getElementById('revenue-chart');
+  if(!el||el.dataset.rendered)return;
+  el.dataset.rendered=1;
+  var days=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+  var vals=[2800,3200,2400,4100,3800,5200,1800];
+  var max=Math.max(...vals);
+  el.innerHTML=days.map((d,i)=>`<div class="bar-wrap"><div class="bar" style="height:${Math.round(vals[i]/max*130)}px;background:${i===5?'var(--rose)':'var(--cream3)'}"></div><div class="bar-lbl">${d}</div></div>`).join('');
+}
+
+function renderAnalytics(){
+  var mc=document.getElementById('monthly-chart');
+  if(mc&&!mc.dataset.r){
+    mc.dataset.r=1;
+    var w=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
+    var v=w.map(()=>Math.round(4000+Math.random()*8000));
+    var mx=Math.max(...v);
+    mc.innerHTML=v.map((val,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><div style="width:100%;border-radius:3px 3px 0 0;height:${Math.round(val/mx*120)}px;background:${i===15?'var(--rose)':'var(--rose-light)'}"></div><div style="font-size:9px;color:var(--ink3)">${i+1}</div></div>`).join('');
+  }
+  var sb=document.getElementById('service-bars');
+  if(sb&&!sb.dataset.r){
+    sb.dataset.r=1;
+    var svcs=[['Saç Boyama','92','₺53K'],['Keratin Bakım','74','₺66K'],['Cilt Bakımı','68','₺31K'],['Manikür','112','₺25K'],['Saç Kesimi','88','₺31K']];
+    sb.innerHTML=svcs.map(s=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${s[0]}</span><span style="color:var(--ink3)">${s[1]} randevu · <strong>${s[2]}</strong></span></div><div style="height:6px;background:var(--cream3);border-radius:3px"><div style="height:100%;width:${Math.round(parseInt(s[1])/112*100)}%;background:var(--rose);border-radius:3px;transition:width .6s"></div></div></div>`).join('');
+  }
+}
+</script>
+</body>
+</html>
